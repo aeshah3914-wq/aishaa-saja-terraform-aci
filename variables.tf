@@ -1,6 +1,7 @@
 variable "location" {
-  description = "Azure region confirmed as allowed for this Azure for Students subscription."
+  description = "Azure region allowed by this subscription's policy and verified for ACI, Storage, and Managed Identity."
   type        = string
+  default     = "italynorth"
   nullable    = false
 }
 

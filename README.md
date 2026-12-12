@@ -75,9 +75,9 @@ Open `http://localhost:8080`. Stop the local preview with Ctrl+C.
 
 ### 1. Check the Azure for Students subscription first
 
-The allowed deployment regions can vary by student subscription. In Azure Portal, open **Subscriptions → Azure for Students → Policies → Assignments** and inspect the parameters for the allowed deployment locations policy. Use a region allowed by that policy for both the state storage and application resources. Also confirm `Microsoft.ContainerInstance` shows **Registered** under **Resource providers**. The current browser check found it initially unregistered and started registration; wait until it displays **Registered** before bootstrapping or deploying.
+Azure Policy on the signed-in **Azure for Students** subscription allows `Italy North`, `Switzerland North`, `Germany West Central`, `Poland Central`, and `France Central`. The selected deployment region is **Italy North** (`italynorth`): it appears in the allowed policy values and in the provider location lists for ACI container groups, Storage accounts, and User Assigned Managed Identities. `Microsoft.ContainerInstance` and `Microsoft.Storage` are registered; `Microsoft.ManagedIdentity` was registered for GitHub OIDC.
 
-The signed-in account showed the **Owner** role on the Azure for Students subscription. The Usage + quotas page did not show quota rows, so that page alone does not establish regional ACI capacity. If deployment is denied for quota or policy reasons, capture the exact Azure error and use a region allowed by the assignment.
+The signed-in account has the **Owner** role on the Azure for Students subscription. Provider location metadata confirms that ACI is offered in Italy North, but this does not guarantee available quota; if Azure rejects deployment for capacity, capture that exact error and choose another allowed region from the list above.
 
 Sign in to Azure CLI and verify the active subscription:
 
@@ -95,7 +95,7 @@ Terraform's AzureRM backend stores state in a private Blob container. The bootst
 
 ```powershell
 .
-scripts\bootstrap-state.ps1 -Location "<ALLOWED_REGION>" -SubscriptionId "<SUBSCRIPTION_ID>"
+scripts\bootstrap-state.ps1 -Location "italynorth" -SubscriptionId "<SUBSCRIPTION_ID>"
 ```
 
 The script writes only non-secret backend names to the ignored local file `backend.local.hcl`. It does not print or store the temporary storage account key used to create the private container. Grant the least-privilege Blob Data role to the local account and later to the GitHub OIDC principal at the **container** scope; do not grant it at the subscription scope.
@@ -113,7 +113,7 @@ try {
 } finally {
     [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($tokenPointer)
 }
-$env:TF_VAR_location = "<ALLOWED_REGION>"
+$env:TF_VAR_location = "italynorth"
 
 terraform init -backend-config=backend.local.hcl
 terraform fmt -recursive
@@ -154,7 +154,7 @@ Add these **Actions secrets** in **Settings → Secrets and variables → Action
 | `TFSTATE_STORAGE_ACCOUNT` | State storage account name printed by the bootstrap script |
 | `TFSTATE_CONTAINER` | `tfstate` |
 
-Add `AZURE_LOCATION` as a repository **Actions variable** with a region allowed by the subscription policy.
+`AZURE_LOCATION` is an optional repository **Actions variable**; the workflow and Terraform default to the confirmed `italynorth` region if it is not set.
 
 ### Configure Azure federation and GitHub approval
 
