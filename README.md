@@ -218,4 +218,4 @@ Keep every commit under the GitHub account of the person who actually made it. D
 | Aishaa Hassan | App and Docker files; local build and Docker Hub setup; Terraform variables, resources, outputs, and local plan |
 | Saja Salah | Review/author the GitHub Actions workflow and OIDC setup; configure the production reviewer; capture PR/apply/Azure screenshots and review the lab manual |
 
-Make at least six meaningful commits across both accounts as the work progresses. The initial local history currently contains five commits authored by Aishaa; Saja must make at least one genuine commit from her own account before submission. Suggested contributions are listed above. The final repository should show actual commits from both students.
+Make at least six meaningful commits across both accounts as the work progresses. The current local history contains six commits authored by Aishaa; Saja must make at least one genuine commit from her own account before submission. Suggested contributions are listed above. The final repository should show actual commits from both students.
