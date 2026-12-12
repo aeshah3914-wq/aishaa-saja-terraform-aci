@@ -222,3 +222,7 @@ Keep every commit under the GitHub account of the person who actually made it. D
 | Saja Salah | Review/author the GitHub Actions workflow and OIDC setup; configure the production reviewer; capture PR/apply/Azure screenshots and review the lab manual |
 
 Make at least six meaningful commits across both accounts as the work progresses. The current local history contains eight commits authored by Aishaa; Saja must make at least one genuine commit from her own account before submission. Suggested contributions are listed above. The final repository should show actual commits from both students.
+Deployment Verification (Saja Salah)
+- I opened the public URL and confirmed that the application loads: http://aishaa-saja-39144292-p2.italynorth.azurecontainer.io
+- A pull request runs terraform plan, so changes can be reviewed before deployment.
+- A push to main runs terraform apply only after manual approval in the production environment.
