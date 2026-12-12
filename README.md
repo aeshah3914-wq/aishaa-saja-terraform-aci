@@ -16,6 +16,7 @@
 This project packages a small CloudScale landing page in Docker, publishes the image to Docker Hub, and deploys it to Azure Container Instances (ACI) with Terraform. Terraform stores state in a private Azure Storage container. GitHub Actions checks Terraform on pull requests, builds an image tagged with the commit SHA on pushes to `main`, and waits for production environment approval before applying infrastructure changes.
 
 **Repository:** [aeshah3914-wq/aishaa-saja-terraform-aci](https://github.com/aeshah3914-wq/aishaa-saja-terraform-aci)  
+**Public Docker Hub image repository:** [aishaa3914/cloudscale-project2](https://hub.docker.com/r/aishaa3914/cloudscale-project2)  
 **Application port:** TCP 80  
 **Deployment URL:** `http://<ACI-FQDN>` (or `http://<ACI-PUBLIC-IP>`)
 
@@ -58,7 +59,7 @@ Open `http://localhost:8080`. Stop the local preview with Ctrl+C.
 
 ### Push the public Docker Hub image
 
-1. Create a **public** Docker Hub repository named `cloudscale-project2`.
+1. Create a **public** Docker Hub repository named `cloudscale-project2` under the `aishaa3914` namespace.
 2. Create a Docker Hub access token in Docker Hub account settings. Do not put the token in source code, a `.tfvars` file, or chat.
 3. Sign in interactively and push the local image:
 
@@ -136,8 +137,10 @@ Remove-Item Env:TF_VAR_dockerhub_username
 
 `.github/workflows/terraform.yml` has two paths:
 
-1. **Pull request to `main`:** formats Terraform, initializes the remote backend, validates the configuration, and runs a plan. Azure authentication uses OIDC with the federated subject `repo:<OWNER>/<REPOSITORY>:pull_request`.
-2. **Push to `main`:** builds and pushes the Docker image as `<username>/cloudscale-project2:<commit-sha>`. The Terraform apply job waits on the `production` GitHub Environment and deploys that exact image tag. Azure OIDC uses the subject `repo:<OWNER>/<REPOSITORY>:environment:production`.
+1. **Pull request to `main`:** formats Terraform, initializes the remote backend, validates the configuration, and runs a plan. Azure authentication uses the immutable GitHub OIDC subject `repo:aeshah3914-wq@273965360/aishaa-saja-terraform-aci@1494035293:pull_request`.
+2. **Push to `main`:** builds and pushes the Docker image as `<username>/cloudscale-project2:<commit-sha>`. The Terraform apply job waits on the `production` GitHub Environment and deploys that exact image tag. Azure OIDC uses the subject `repo:aeshah3914-wq@273965360/aishaa-saja-terraform-aci@1494035293:environment:production`.
+
+GitHub repositories created after July 15, 2026 use immutable OIDC subjects that include owner and repository IDs. This repository's two subjects above were confirmed from a real workflow token exchange. See [GitHub's OIDC reference](https://docs.github.com/en/actions/reference/security/oidc).
 
 ### Configure GitHub repository secrets and variables
 
@@ -159,9 +162,9 @@ Add these **Actions secrets** in **Settings → Secrets and variables → Action
 ### Configure Azure federation and GitHub approval
 
 1. Create or select an Entra app registration for GitHub Actions. If the student tenant does not permit app registrations, use a user-assigned managed identity that supports federated credentials. The identity needs **Contributor** at the subscription scope to create the required resource group, plus **Storage Blob Data Contributor** on the state container. Assigning these roles changes access; obtain the subscription owner's approval first.
-2. Add two federated credentials to the same identity, with the exact GitHub organization/user and repository:
-   - Entity type **Pull request**, subject `repo:<OWNER>/<REPOSITORY>:pull_request`.
-   - Entity type **Environment**, environment `production`, subject `repo:<OWNER>/<REPOSITORY>:environment:production`.
+2. Add federated credentials to the same identity, with the exact subject format emitted by GitHub. This repository uses immutable subjects:
+   - Pull request: `repo:aeshah3914-wq@273965360/aishaa-saja-terraform-aci@1494035293:pull_request`.
+   - Production environment: `repo:aeshah3914-wq@273965360/aishaa-saja-terraform-aci@1494035293:environment:production`.
    - Audience: `api://AzureADTokenExchange`.
 3. In GitHub, open **Settings → Environments → New environment**, create `production`, then configure **Required reviewers** and prevent self-review if available. This reviewer rule is a repository setting; YAML cannot enforce it by itself.
 4. Add a PR branch protection rule for `main` if your instructor expects the PR plan to pass before merging.
