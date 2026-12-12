@@ -15,7 +15,7 @@
 
 This project packages a small CloudScale landing page in Docker, publishes the image to Docker Hub, and deploys it to Azure Container Instances (ACI) with Terraform. Terraform stores state in a private Azure Storage container. GitHub Actions checks Terraform on pull requests, builds an image tagged with the commit SHA on pushes to `main`, and waits for production environment approval before applying infrastructure changes.
 
-**Repository:** [saja4292-glitch/cloud-project2](https://github.com/saja4292-glitch/cloud-project2)  
+**Repository:** [aeshah3914-wq/aishaa-saja-terraform-aci](https://github.com/aeshah3914-wq/aishaa-saja-terraform-aci)  
 **Application port:** TCP 80  
 **Deployment URL:** `http://<ACI-FQDN>` (or `http://<ACI-PUBLIC-IP>`)
 
@@ -218,4 +218,4 @@ Keep every commit under the GitHub account of the person who actually made it. D
 | Aishaa Hassan | App and Docker files; local build and Docker Hub setup; Terraform variables, resources, outputs, and local plan |
 | Saja Salah | Review/author the GitHub Actions workflow and OIDC setup; configure the production reviewer; capture PR/apply/Azure screenshots and review the lab manual |
 
-Make at least six meaningful commits across both accounts as the work progresses. The current local history contains six commits authored by Aishaa; Saja must make at least one genuine commit from her own account before submission. Suggested contributions are listed above. The final repository should show actual commits from both students.
+Make at least six meaningful commits across both accounts as the work progresses. The current local history contains eight commits authored by Aishaa; Saja must make at least one genuine commit from her own account before submission. Suggested contributions are listed above. The final repository should show actual commits from both students.
