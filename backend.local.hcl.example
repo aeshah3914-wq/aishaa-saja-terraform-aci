@@ -1,0 +1,6 @@
+resource_group_name  = "<state-resource-group>"
+storage_account_name = "<globally-unique-storage-account>"
+container_name       = "tfstate"
+key                  = "project2.tfstate"
+use_azuread_auth     = true
+use_cli              = true
