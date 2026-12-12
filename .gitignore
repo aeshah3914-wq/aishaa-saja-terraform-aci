@@ -1,0 +1,23 @@
+# Terraform cache and local state
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+*.tfvars
+*.tfvars.json
+backend.local.hcl
+backend.ci.hcl
+
+# Local credentials and tooling
+.env
+.env.*
+.tools/
+/tmp/
+
+# Editor / OS noise
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
