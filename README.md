@@ -16,6 +16,7 @@
 This project packages a small CloudScale landing page in Docker, publishes the image to Docker Hub, and deploys it to Azure Container Instances (ACI) with Terraform. Terraform stores state in a private Azure Storage container. GitHub Actions checks Terraform on pull requests, builds an image tagged with the commit SHA on pushes to `main`, and waits for production environment approval before applying infrastructure changes.
 
 **Repository:** [aeshah3914-wq/aishaa-saja-terraform-aci](https://github.com/aeshah3914-wq/aishaa-saja-terraform-aci)  
+**Public Docker Hub image repository:** [aishaa3914/cloudscale-project2](https://hub.docker.com/r/aishaa3914/cloudscale-project2)  
 **Application port:** TCP 80  
 **Deployment URL:** `http://<ACI-FQDN>` (or `http://<ACI-PUBLIC-IP>`)
 
@@ -58,7 +59,7 @@ Open `http://localhost:8080`. Stop the local preview with Ctrl+C.
 
 ### Push the public Docker Hub image
 
-1. Create a **public** Docker Hub repository named `cloudscale-project2`.
+1. Create a **public** Docker Hub repository named `cloudscale-project2` under the `aishaa3914` namespace.
 2. Create a Docker Hub access token in Docker Hub account settings. Do not put the token in source code, a `.tfvars` file, or chat.
 3. Sign in interactively and push the local image:
 
